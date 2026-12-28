@@ -1,8 +1,48 @@
-# Suivi de chantier
+# Home Renovation Tracker
 
 A web app for a homeowner to follow the renovation of a house: budget, expenses and invoices,
 contractors, and the calendar of interventions. The interface is in French, amounts are in euros
 and dates are DD/MM/YYYY.
+
+![Dashboard with the budget bar, monthly spending, recent expenses and upcoming interventions](docs/screenshots/dashboard.png)
+
+## Features
+
+The screenshots use made-up sample data.
+
+### Expenses
+
+Record each expense with its category, contractor, payment status and invoices (PDF or image).
+Filter by category, date and payment status, sort any column, or group by category with subtotals.
+
+![Expense list with filters, totals and edit and delete buttons](docs/screenshots/expenses.png)
+
+Partial payments are supported: only the part already paid counts as spent.
+
+![Form for editing a partially paid expense](docs/screenshots/expense-form.png)
+
+### Contractors
+
+Keep contact details in one place, with the expenses and interventions linked to each contractor.
+
+![List of contractors with contact details and amounts](docs/screenshots/contractors.png)
+
+### Calendar
+
+Plan interventions by month or week, and drag them to reschedule. Planned, ongoing, completed and
+cancelled work each have their own look.
+
+![Monthly calendar with interventions in different states](docs/screenshots/calendar.png)
+
+### On a phone
+
+The layout adapts to phones and tablets.
+
+<p>
+  <img src="docs/screenshots/mobile-dashboard.png" width="250" alt="Dashboard on a phone">
+  <img src="docs/screenshots/mobile-expenses.png" width="250" alt="Expenses on a phone">
+  <img src="docs/screenshots/mobile-calendar.png" width="250" alt="Calendar on a phone">
+</p>
 
 ## Run it
 
