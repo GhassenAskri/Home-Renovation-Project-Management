@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Download, Paperclip } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, Paperclip, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { Fragment } from "react";
 import type { Document } from "@/db/schema";
@@ -32,7 +32,7 @@ export function ExpenseTable({
   const open = useComposer();
   const edit = (row: ExpenseRow) => open({ kind: "expense", expense: row.expense, files: row.files });
   const showContractor = !hideContractor && !compact;
-  const columns = 5 + Number(showContractor) + Number(!compact);
+  const columns = 6 + Number(showContractor) + Number(!compact);
   const sections = groups ?? [{ title: "", totalCents: 0, rows }];
 
   return (
@@ -47,6 +47,7 @@ export function ExpenseTable({
             <Th sorting={sorting} by="status">Paiement</Th>
             {!compact && <th className="px-2 py-2 font-medium">Facture</th>}
             <Th sorting={sorting} by="amount" right>Montant</Th>
+            <th className="w-0"><span className="sr-only">Actions</span></th>
           </tr>
         </thead>
         <tbody>
@@ -54,10 +55,11 @@ export function ExpenseTable({
             <Fragment key={group.title}>
               {group.title && (
                 <tr className="border-b border-line bg-canvas">
-                  <th colSpan={columns - 1} scope="rowgroup" className="px-2 py-2.5 text-left font-semibold">
+                  <th colSpan={columns - 2} scope="rowgroup" className="px-2 py-2.5 text-left font-semibold">
                     {group.title}
                   </th>
                   <td className="px-2 py-2.5 text-right font-semibold tabular-nums">{formatEuros(group.totalCents)}</td>
+                  <td />
                 </tr>
               )}
               {group.rows.map((row) => (
@@ -86,6 +88,7 @@ export function ExpenseTable({
                   <td className="px-2 py-3"><PaymentBadge status={row.expense.status} /></td>
                   {!compact && <td className="px-2 py-1"><Files files={row.files} /></td>}
                   <td className="px-2 py-3 text-right"><Amount row={row} /></td>
+                  <td className="py-1"><RowActions row={row} onEdit={() => edit(row)} /></td>
                 </tr>
               ))}
             </Fragment>
@@ -118,14 +121,42 @@ export function ExpenseTable({
                   </button>
                   <div className="mt-2 flex items-center justify-between gap-3">
                     <PaymentBadge status={row.expense.status} />
-                    <Files files={row.files} />
+                    <RowActions row={row} onEdit={() => edit(row)} />
                   </div>
+                  <Files files={row.files} />
                 </li>
               ))}
             </ul>
           </section>
         ))}
       </div>
+    </div>
+  );
+}
+
+function RowActions({ row: { expense, files }, onEdit }: { row: ExpenseRow; onEdit: () => void }) {
+  const open = useComposer();
+  const style = "grid size-11 place-items-center rounded-lg text-muted @4xl:size-9";
+  return (
+    <div className="flex justify-end">
+      <button
+        type="button"
+        title="Modifier"
+        aria-label={`Modifier ${expense.title}`}
+        onClick={onEdit}
+        className={`${style} hover:bg-work-soft hover:text-work`}
+      >
+        <Pencil className="size-4" aria-hidden />
+      </button>
+      <button
+        type="button"
+        title="Supprimer"
+        aria-label={`Supprimer ${expense.title}`}
+        onClick={() => open({ kind: "delete-expense", expense, fileCount: files.length })}
+        className={`${style} hover:bg-bad-soft hover:text-bad`}
+      >
+        <Trash2 className="size-4" aria-hidden />
+      </button>
     </div>
   );
 }

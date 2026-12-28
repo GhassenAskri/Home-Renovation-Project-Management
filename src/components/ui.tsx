@@ -95,7 +95,12 @@ const PAYMENT_BADGES: Record<PaymentStatus, [LucideIcon, string]> = {
 
 export function PaymentBadge({ status }: { status: PaymentStatus }) {
   const [icon, tone] = PAYMENT_BADGES[status];
-  return <Badge icon={icon} tone={tone}>{PAYMENT_STATUS_LABELS[status]}</Badge>;
+  return (
+    <Badge icon={icon} tone={tone}>
+      {/* The full label is too wide for a table; the paid part is shown next to the amount. */}
+      {status === "partial" ? "Partielle" : PAYMENT_STATUS_LABELS[status]}
+    </Badge>
+  );
 }
 
 export const INTERVENTION_ICONS: Record<InterventionStatus, LucideIcon> = {

@@ -7,6 +7,7 @@ import { saveProjectAction } from "@/actions/project";
 import type { Contractor, Document, Expense, Intervention, Project } from "@/db/schema";
 import { centsToInput } from "@/lib/money";
 import { ContractorForm } from "./contractor-form";
+import { DeleteExpense } from "./delete-expense";
 import { ExpenseForm, type ExpensePreset } from "./expense-form";
 import { Field, MoneyInput, type Option } from "./fields";
 import { FormShell } from "./form-shell";
@@ -18,6 +19,7 @@ type Target =
   | { kind: "choose" }
   | { kind: "project" }
   | { kind: "expense"; expense?: Expense; files?: Document[]; preset?: ExpensePreset }
+  | { kind: "delete-expense"; expense: Expense; fileCount: number }
   | { kind: "intervention"; intervention?: Intervention; preset?: InterventionPreset }
   | { kind: "contractor"; contractor?: Contractor };
 
@@ -51,6 +53,7 @@ export function ComposerProvider({
     switch (target?.kind) {
       case "project": return "Mon projet";
       case "expense": return target.expense ? "Modifier la dépense" : "Nouvelle dépense";
+      case "delete-expense": return "Supprimer la dépense ?";
       case "intervention": return target.intervention ? "Modifier l’intervention" : "Nouvelle intervention";
       case "contractor": return target.contractor ? "Modifier l’artisan" : "Nouvel artisan";
       default: return "Ajouter";
@@ -78,6 +81,7 @@ export function ComposerProvider({
           {target.kind === "expense" && (
             <ExpenseForm {...target} contractors={contractors} interventions={interventions} onDone={close} />
           )}
+          {target.kind === "delete-expense" && <DeleteExpense {...target} onDone={close} />}
           {target.kind === "intervention" && (
             <InterventionForm {...target} contractors={contractors} onDone={close} onRemoved={leaveTo("/calendrier")} />
           )}
