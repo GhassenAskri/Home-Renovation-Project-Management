@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* Workwear blue for actions, tape-measure yellow for the budget. Everything else stays quiet. */
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+
+  --color-canvas: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #17202e;
+  --color-muted: #566173;
+  --color-line: #dde2e9;
+  --color-field: #8a94a3;
+  --color-work: #2a4b9b;
+  --color-work-dark: #1f3a7c;
+  --color-work-soft: #e8edf8;
+  --color-tape: #f5c83b;
+  --color-ok: #1d6b45;
+  --color-ok-soft: #e3f2ea;
+  --color-warn: #7d5200;
+  --color-warn-soft: #fdf1d3;
+  --color-bad: #ad2a20;
+  --color-bad-soft: #fbe9e7;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-work);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .input {
+    @apply block h-11 w-full min-w-0 rounded-lg border border-field bg-surface px-3 text-base text-ink sm:text-sm;
+  }
+  textarea.input { @apply h-auto py-2.5; }
+  .input:focus { outline: 2px solid var(--color-work); outline-offset: -1px; }
+  .input[aria-invalid="true"] { border-color: var(--color-bad); }
+}
+
+/* FullCalendar, brought in line with the rest of the interface. */
+.calendar {
+  --fc-border-color: var(--color-line);
+  --fc-today-bg-color: var(--color-work-soft);
+  --fc-event-bg-color: transparent;
+  --fc-event-border-color: transparent;
+  --fc-event-text-color: var(--color-ink);
+  --fc-now-indicator-color: var(--color-bad);
+  --fc-page-bg-color: var(--color-surface);
+}
+.calendar .fc { font-size: 0.8125rem; }
+.calendar .fc-col-header-cell-cushion,
+.calendar .fc-daygrid-day-number { padding: 6px 8px; color: var(--color-muted); font-weight: 500; }
+.calendar .fc-day-today .fc-daygrid-day-number { color: var(--color-work); font-weight: 700; }
+.calendar .fc-event { border-radius: 5px; border-width: 1px; box-shadow: none; overflow: hidden; }
+.calendar .fc-event-main { color: inherit; }
+.calendar .fc-timegrid-slot { height: 2.25em; }
+.calendar .fc-more-link { color: var(--color-work); font-weight: 600; }
+
+.event-planned, .swatch-planned { background: var(--color-surface); border: 1px solid var(--color-work); color: var(--color-work-dark); }
+.event-in_progress, .swatch-in_progress { background: var(--color-work); border: 1px solid var(--color-work); color: #fff; }
+.event-completed, .swatch-completed { background: var(--color-ok-soft); border: 1px solid #a9d3bd; color: var(--color-ok); }
+.event-cancelled, .swatch-cancelled { background: var(--color-canvas); border: 1px dashed var(--color-field); color: var(--color-muted); }
+.event-cancelled .event-title { text-decoration: line-through; }

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Personal data: database and uploaded invoices. Never commit these.
+/data/
+/data-demo/
