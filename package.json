@@ -15,7 +15,7 @@
     "demo": "cross-env DATA_DIR=./data-demo next dev -H 127.0.0.1"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.14"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.1",

@@ -7,7 +7,17 @@ import * as schema from "./schema";
 
 export const dataDir = () => path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR ?? "./data");
 
+/** better-sqlite3 13 needs Node-API 10 (Node 22.14). On older versions it crashes the process. */
+function assertNodeVersion() {
+  if (Number(process.versions.napi) < 10) {
+    throw new Error(
+      `Node.js ${process.versions.node} est trop ancien : installez la version 22.14 ou plus récente (https://nodejs.org).`,
+    );
+  }
+}
+
 export function openDatabase(file: string) {
+  assertNodeVersion();
   const sqlite = new Database(file);
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");

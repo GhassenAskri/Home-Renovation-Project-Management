@@ -6,7 +6,7 @@ and dates are DD/MM/YYYY.
 
 ## Run it
 
-Needs [Node.js](https://nodejs.org) 22 or later.
+Needs [Node.js](https://nodejs.org) 22.14 or later (check with `node --version`).
 
 ```bash
 npm install
